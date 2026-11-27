@@ -1,0 +1,53 @@
+{
+  "generated": "2026-11-27T19:00:31.904Z",
+  "note": "All companies, people and domains in this corpus are fictional (.example is a reserved TLD).",
+  "inbox": [
+    {
+      "file": "inbox/01-halloran-pike-HP-2041.pdf",
+      "bytes": 2368
+    },
+    {
+      "file": "inbox/02-brindlewood-BWC-88213-phone-photo.jpg",
+      "bytes": 451148
+    },
+    {
+      "file": "inbox/03-mossgiel-MDL-2026-117.eml",
+      "bytes": 4098
+    },
+    {
+      "file": "inbox/04-ostrander-OLS-5530.xlsx",
+      "bytes": 17955
+    },
+    {
+      "file": "inbox/05-ostrander-CN-118-credit-note.pdf",
+      "bytes": 1562
+    },
+    {
+      "file": "inbox/06-quillfeather-QTB-0931.docx",
+      "bytes": 10096
+    },
+    {
+      "file": "inbox/07-tamsin-okafor-TOD-044.csv",
+      "bytes": 406
+    },
+    {
+      "file": "inbox/08-verdigris-VCP-77120-scan.pdf",
+      "bytes": 283720
+    },
+    {
+      "file": "inbox/09-verdigris-VCP-77120-reminder.eml",
+      "bytes": 4046
+    },
+    {
+      "file": "inbox/10-brindlewood-BWC-88240-URGENT.eml",
+      "bytes": 5250
+    },
+    {
+      "file": "inbox/11-quillfeather-QTB-0947.pdf",
+      "bytes": 2270
+    }
+  ],
+  "erp": [
+    "erp/larkspur-ap-ledger-export.csv"
+  ]
+}

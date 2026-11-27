@@ -1,0 +1,12 @@
+BillID,Vendor,InvoiceNumber,InvoiceDate,DueDate,Amount,Currency,Status,PaidDate,GLAccount,Memo
+B-1012,"Quillfeather Translation Bureau",QTB-0902,2026-10-08,2026-11-07,840.00,USD,Paid,2026-11-05,6620,"Translation services"
+B-1019,"Quillfeather Translation Bureau",QTB-0915,2026-10-27,2026-11-26,910.00,USD,Paid,2026-11-20,6620,"Translation services"
+B-1021,"Verdigris Coffee Provisioners Ltd",VCP-77011,2026-10-17,2026-11-01,305.25,USD,Paid,2026-10-30,6810,"Pantry"
+B-1031,"Halloran & Pike Fixture Works Ltd",HP-2033,2026-11-03,2026-11-24,2150.00,USD,Paid,2026-11-14,6400,"Fit-out phase 1 balance"
+B-1041,"Halloran & Pike Fixture Works Ltd",HP-2041,2026-11-20,2026-12-10,4250.00,USD,Approved,,6400,"Fit-out phase 2 deposit"
+B-1042,"Brindlewood Courier Co.",BWC-88213,2026-11-18,2026-12-08,1186.40,USD,Approved,,6230,"Courier November"
+B-1043,"Mossgiel Data Laboratory LLP",MDL-2026-117,2026-11-21,2026-12-11,2904.00,USD,Approved,,6550,"GPU hours November"
+B-1044,"Ostrander Lamp & Signal Co.",OLS-5530,2026-11-16,2026-12-16,1512.75,USD,Approved,,6400,"Lighting and signage"
+B-1045,"Quillfeather Translation Bureau",QTB-0931,2026-11-19,2026-12-19,860.00,USD,Approved,,6620,"DPA translation"
+B-1046,"Verdigris Coffee Provisioners Ltd",VCP-77120,2026-11-17,2026-12-01,318.60,USD,Approved,,6810,"Pantry"
+B-1047,"Verdigris Coffee Provisioners Ltd",VCP-77120,2026-11-17,2026-12-01,318.60,USD,Approved,,6810,"Pantry (from reminder)"

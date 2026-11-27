@@ -1,0 +1,131 @@
+{
+  "network": "local",
+  "chainId": 31337,
+  "contracts": {
+    "accountFacet": "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c",
+    "batchFacet": "0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1",
+    "chainId": 31337,
+    "deployBlock": 0,
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "diamondCutFacet": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+    "diamondInit": "0xc6e7DF5E7b4f2A278906862b61205850344D4e7d",
+    "diamondLoupeFacet": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
+    "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "erc8004Bootstrap": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "identityImpl": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "identityRegistry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "ledgerFacet": "0x9A9f2CCfdE556A7E9Ff0848998Aa4a0CFD8863AE",
+    "mandateFacet": "0x0B306BF915C4d645ff596e518fAf3F9669b97016",
+    "ownershipFacet": "0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82",
+    "pauseFacet": "0x9A676e781A523b5d0C0e43731313A708CB607508",
+    "pqApprovalFacet": "0x68B1D87F95878fE05B998F19b66F4baba5De1aed",
+    "reputationImpl": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+    "reputationRegistry": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "treasuryFactory": "0x59b670e9fA9D0A427751Af201D676719a970857b",
+    "validationImpl": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+    "validationRegistry": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6"
+  },
+  "explorer": null,
+  "txs": {
+    "fund": [
+      "0x6b9eba5d19fecde81a70eca23dde4de1e4654c0ffe751165d5965ef515236c41"
+    ],
+    "entryPointDeposit": "0x71b48dfcf9b482ecc73fef94d1e9d6f15ee402ad2158299735196d46d2c10b1e"
+  },
+  "vendors": {
+    "halloran": {
+      "agentId": "0",
+      "wallet": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "name": "Halloran & Pike",
+      "registerTx": "0xb3610f7166748f8d27440f695ac0fbce09277108b7763bb7bae70333aaeeca8f",
+      "uriTx": "0xc03de0e56b768b5a4ea3528871df1841742653bc127fd16a94b7685701ef81d3"
+    },
+    "brindlewood": {
+      "agentId": "1",
+      "wallet": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "name": "Brindlewood Courier Co.",
+      "registerTx": "0x2a821c54dbe349f907a4cc67ce529b82a173cf47485f0bc5a008920a213ffa16",
+      "uriTx": "0x727b303bbbad2b6945201cf9a710006ae215af30011bb657238dbb7069cb6bee"
+    },
+    "mossgiel": {
+      "agentId": "2",
+      "wallet": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "name": "Mossgiel Data Laboratory",
+      "registerTx": "0x1d87b153811e34329a2c93029a47772f2a38152f4b342998db0a8c15428a5287",
+      "uriTx": "0xc5a33fed99aba6dde103e80dfc468ab425c77bc0a5ef893c89ef37820f62fe54"
+    },
+    "ostrander": {
+      "agentId": "3",
+      "wallet": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+      "name": "Ostrander Lamp & Signal",
+      "registerTx": "0x8bd02a9b1b3475c216fa4afb8a4979f1add1c2718fb4555f2c6e78960866b467",
+      "uriTx": "0x96dd376c06ba766bb43ab2270cedec0e68fe6e94891f90359d4d0b02ccf8b39b"
+    },
+    "quillfeather": {
+      "agentId": "4",
+      "wallet": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "name": "Quillfeather Translation Bureau",
+      "registerTx": "0x5fe39ed642153d234fbc2183fcae7829b4e5ac666cb401c4e69812e79b3f2627",
+      "uriTx": "0x96f4102222fb7f3596f66c742fb14c13d62fa8979443e865ae93209999346442"
+    },
+    "okafor": {
+      "agentId": "5",
+      "wallet": "0xBcd4042DE499D14e55001CcbB24a551F3b954096",
+      "name": "Tamsin Okafor Design Studio",
+      "registerTx": "0x62d9bc2253a3461ada7cedba242ea15e348fcf192e4f554fabb950fe66f3e853",
+      "uriTx": "0x9efe5c4e7226258a9f938b7296e4b7171d1ed11ccf2898ae2c5fa760ab9a3d4a"
+    },
+    "verdigris": {
+      "agentId": "6",
+      "wallet": "0x71bE63f3384f5fb98995898A86B02Fb2426c5788",
+      "name": "Verdigris Coffee Provisioners",
+      "registerTx": "0x0a0c25f86fe1f5a656342ae9d3e8e4f27ac8242c4473b22f7456cf5bcfd645f3",
+      "uriTx": "0x31d51671a47ee426cdd1c9ecb1a4250f766ba532179d56ab9328981cdd69b22b"
+    },
+    "impostor": {
+      "agentId": "7",
+      "wallet": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "name": "Brindlewood Courier Company",
+      "registerTx": "0x7ce87ae2d61e065eb42527e12862784e70c33a845fba7ff6630289a58245c53d",
+      "uriTx": "0xc45e915c969f30823526a3842fcad7f43c6f460948cec0dfd176d537e4de6f6d"
+    }
+  },
+  "treasury": {
+    "address": "0xe5b03C70B935D07Bb358d3198E4679f683aD0ce4",
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "guardian": "0xFABB0ac9d68B0B445fB7357272Ff202C5651694a",
+    "organisation": "Larkspur Analytics Ltd",
+    "createdTx": "0x8379fdb5f52ec1e8119f52d7f6431d16f8e5faec30a9cea972ccbffe71f8f981",
+    "createdBlock": "32"
+  },
+  "agent": {
+    "agentId": "8",
+    "key": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "registerTx": "0x20b55906e7d5ebe6d0a50ad9c415b29726e6e03f486ac62d4b6e0ba662c7e282",
+    "bindTx": "0x5784c2c8c28aa1c55abfd72f221e5c8b07e20818895bee3b9d80dc7eb56e876a"
+  },
+  "mandate": {
+    "id": "1",
+    "grantTx": "0xbe9ff84b27aee950cbbed13a1068f4a00fe241fd5cce7f755053a8995fce5345",
+    "perTxCapUsd": 5000,
+    "dailyCapUsd": 20000,
+    "expiry": "1800991231"
+  },
+  "pq": {
+    "root": "0x20b7b059f5660d35db7bfd4ef3b09524bff18dfa2d4e0cdf21c11f3dfe989fb2",
+    "pubSeed": "0x4b134c624bb288aadb3ab3586473bc16a82c4f9997ef187c2cac7413ef450c87",
+    "depth": 6,
+    "setTx": "0xd75a13320b7cda8d9c44f34794888abb5537b00f7e0b3d1cba90a3525d45254d"
+  },
+  "history": {
+    "batchId": "1",
+    "stageTx": "0x72f7dada4b6dc6370a63f6f22f1fda7d75d16aa719e7675e85e6c8494470d928",
+    "executeTx": "0xbeb60f96a84c3ee37b64696207f4fefada204b6757673d67fe5720176f27b5ac",
+    "invoices": [
+      "QTB-0902",
+      "QTB-0915",
+      "VCP-77011"
+    ]
+  }
+}

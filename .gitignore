@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+# build
+node_modules/
+dist/
+out/
+cache/
+broadcast/*/31337/
+contracts/out/
+contracts/cache/
+app/dist/
+.DS_Store
+demo/*.webm.tmp
+test-results/
+playwright-report/

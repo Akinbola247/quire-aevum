@@ -16,3 +16,4 @@ app/dist/
 demo/*.webm.tmp
 test-results/
 playwright-report/
+contracts/broadcast/

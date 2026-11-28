@@ -103,7 +103,7 @@ function MandateCard({ m, canAdmin, onRevoke, onSelfRevoke, validation }: { m: M
   const app = useApp();
   const live = !m.revoked && Number(m.expiry) * 1000 > Date.now();
   const used = m.dailyCap ? Number(((m.dailyCap - m.remainingToday) * 1000n) / m.dailyCap) / 10 : 0;
-  const isMine = app.agent?.account.address.toLowerCase() === m.key.toLowerCase();
+  const isMine = app.agent?.account.address.toLowerCase() === m.key.toLowerCase() || app.wallet.account?.toLowerCase() === m.key.toLowerCase();
   return (
     <article className="card">
       <div className="card-pad spread">
@@ -112,7 +112,7 @@ function MandateCard({ m, canAdmin, onRevoke, onSelfRevoke, validation }: { m: M
           <h3 style={{ marginTop: 4 }}>
             Session key <Addr a={m.key} />
           </h3>
-          {isMine && <span className="tiny muted">This browser holds the key ({app.agent?.source === 'sandbox' ? 'local sandbox' : 'generated here'}).</span>}
+          {isMine && <span className="tiny muted">{app.agent ? `This browser holds the key (${app.agent.source === 'sandbox' ? 'local sandbox' : 'generated here'}).` : 'The connected wallet is this agent key.'}</span>}
         </div>
         {m.revoked ? <Stamp kind="flagged">Revoked</Stamp> : live ? <Stamp kind="approved">Active</Stamp> : <Stamp kind="held">Expired</Stamp>}
       </div>

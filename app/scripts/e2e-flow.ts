@@ -15,7 +15,8 @@ const page = await ctx.newPage();
 const errors: string[] = [];
 page.on('pageerror', (e) => errors.push(e.message));
 const shot = (n: string) => page.screenshot({ path: `${out}/${n}.png`, fullPage: false });
-const slow = (ms: number) => page.waitForTimeout(video ? ms : Math.min(ms, 400));
+const PACE = Number(process.env.PACE ?? 1);
+const slow = (ms: number) => page.waitForTimeout(video ? ms * PACE : Math.min(ms, 400));
 const until = async (p: Page, text: string | RegExp, timeout = 180_000) => {
   try {
     await p.waitForFunction(([t, isRx]) => (isRx ? new RegExp(t as string).test(document.body.innerText) : document.body.innerText.includes(t as string)), [typeof text === 'string' ? text : text.source, typeof text !== 'string'] as const, { timeout });

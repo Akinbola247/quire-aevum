@@ -131,8 +131,8 @@ export function ConnectButton({ compact }: { compact?: boolean }) {
     return (
       <div className="row">
         <span className="identity" title={wallet.account}>
-          <span className="seal" style={{ background: role === 'owner' ? 'var(--accent)' : role === 'guardian' ? 'var(--amber)' : 'var(--ink-3)' }}>
-            {role === 'owner' ? 'OW' : role === 'guardian' ? 'GD' : 'VW'}
+          <span className="seal" style={{ background: role === 'owner' ? 'var(--accent)' : role === 'guardian' ? 'var(--amber)' : role === 'agent' ? 'var(--ink)' : 'var(--ink-3)' }}>
+            {role === 'owner' ? 'OW' : role === 'guardian' ? 'GD' : role === 'agent' ? 'AG' : 'VW'}
           </span>
           {shortAddr(wallet.account)} <span className="muted tiny">{role}</span>
         </span>

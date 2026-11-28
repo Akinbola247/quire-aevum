@@ -61,14 +61,15 @@ export function Review() {
       invoiceHash: invoiceHash(impostor.agentId, fraudLine.invoice.invoiceNumber),
       ref: paymentRef(fraudLine.invoice.invoiceNumber),
     };
-    const key = app.agent?.account.address ?? m?.key;
+    const signer = app.agentSigner;
+    const key = signer ? (typeof signer.account === 'string' ? signer.account : signer.account.address) : m?.key;
     try {
-      if (send && app.agent) {
+      if (send && signer) {
         const chain = chainFor(app.network);
         await writeAndWait(
           app.pub,
-          app.agent.client,
-          app.agent.account,
+          signer.client,
+          signer.account,
           chain,
           { address: app.treasuryAddress, abi: treasuryAbi, functionName: 'stageBatch', args: [[line], 'quire:forced-by-injection'], gas: 400_000n },
           (u) => setForce((f) => ({ ...f, tx: u })),
@@ -235,12 +236,21 @@ export function Review() {
         </div>
         <div className="card card-pad stack small">
           <span className="eyebrow">Stage it</span>
-          {app.agent ? (
-            <button className="btn accent" disabled={busy || !sel.length || overDaily || overLines} onClick={() => stage(false)}>
-              {busy ? <Icon.Spinner /> : <Icon.Key />} Agent stages {sel.length} payment(s)
-            </button>
+          {app.agentSigner ? (
+            <>
+              <button className="btn accent" disabled={busy || !sel.length || overDaily || overLines} onClick={() => stage(false)}>
+                {busy ? <Icon.Spinner /> : <Icon.Key />} Agent stages {sel.length} payment(s)
+              </button>
+              <span className="tiny muted">
+                {app.agentSigner.via === 'wallet' ? 'Signed by the agent account in your wallet (the mandate key).' : 'Signed by the session key held in this browser.'}
+              </span>
+            </>
+          ) : m ? (
+            <p style={{ margin: 0 }}>
+              To stage, switch your wallet to the agent account <span className="mono">{m.key.slice(0, 6)}…{m.key.slice(-4)}</span> (the mandate's session key), or grant an in-browser session key under Mandates. Until then you can dry-run the proposal against the live contract.
+            </p>
           ) : (
-            <p style={{ margin: 0 }}>This browser does not hold the treasury's agent key. You can still check the proposal against the live contract.</p>
+            <p style={{ margin: 0 }}>This treasury has no live agent mandate.</p>
           )}
           <button className="btn ghost" disabled={busy || !sel.length} onClick={() => stage(true)}>
             Dry-run against the contract
@@ -261,7 +271,7 @@ export function Review() {
             <button className="btn danger small" onClick={() => forceFraud(false)}>
               Simulate the forced payment
             </button>
-            {app.agent && (
+            {app.agentSigner && (
               <button className="btn ghost small" onClick={() => forceFraud(true)} title="Sends a real transaction that the contract will revert, leaving evidence on the explorer">
                 Send it on-chain anyway (it will revert)
               </button>

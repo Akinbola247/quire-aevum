@@ -50,7 +50,7 @@ export interface Toast {
   link?: string;
 }
 
-export type Role = 'owner' | 'guardian' | 'viewer';
+export type Role = 'owner' | 'guardian' | 'agent' | 'viewer';
 
 interface AppCtx {
   network: NetworkName;
@@ -69,6 +69,8 @@ interface AppCtx {
   wallet: WalletState;
   role: Role;
   agent?: { account: LocalAccount; source: 'sandbox' | 'browser'; client: WalletClient; gas?: bigint };
+  /** Who signs as the agent: a session key held in this browser, or the connected wallet when it IS the mandate key. */
+  agentSigner?: { client: WalletClient; account: LocalAccount | `0x${string}`; via: 'browser-key' | 'wallet' };
   createAgentKey: () => LocalAccount;
   activeMandate?: Mandate;
   inbox: InboxEntry[];
@@ -205,6 +207,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!a || !treasury) return 'viewer';
     if (a === treasury.owner.toLowerCase()) return 'owner';
     if (a === treasury.guardian.toLowerCase()) return 'guardian';
+    if (treasury.mandates.some((m) => !m.revoked && m.key.toLowerCase() === a)) return 'agent';
     return 'viewer';
   }, [wallet.account, treasury]);
 
@@ -236,6 +239,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const live = treasury.mandates.filter((m) => !m.revoked && Number(m.expiry) * 1000 > Date.now());
     return live.find((m) => agent && m.key.toLowerCase() === agent.account.address.toLowerCase()) ?? live[live.length - 1];
   }, [treasury, agent]);
+
+  const agentSigner = useMemo<AppCtx['agentSigner']>(() => {
+    if (wallet.client && wallet.account && activeMandate && wallet.account.toLowerCase() === activeMandate.key.toLowerCase()) {
+      return { client: wallet.client, account: wallet.account, via: 'wallet' };
+    }
+    if (agent) return { client: agent.client, account: agent.account, via: 'browser-key' };
+    return undefined;
+  }, [agent, wallet.client, wallet.account, activeMandate]);
 
   // ------------------------------------------------------------ activity
   const note = useCallback((label: string, stage: Activity['stage'] = 'info', hash?: Hash) => {
@@ -358,15 +369,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       sel.map((l) => ({ payeeAgentId: l.vendor!.agentId, amount: centsToUnits(l.payableCents), invoiceHash: l.invoiceHash!, ref: l.ref })),
       `quire:inbox/${new Date().toISOString().slice(0, 10)}#${sel.length}-invoices`,
     ] as const;
-    const key = agent?.account.address ?? activeMandate?.key;
+    const key = agentSigner ? (typeof agentSigner.account === 'string' ? agentSigner.account : agentSigner.account.address) : activeMandate?.key;
     if (!key) throw new Error('This treasury has no agent mandate yet.');
-    if (!agent || opts.simulateOnly) {
+    if (!agentSigner || opts.simulateOnly) {
       // Dry run against the live contract as the agent key (eth_call: no signature, no gas)
       const r = await pub.simulateContract({ address: treasuryAddress!, abi: treasuryAbi, functionName: 'stageBatch', args: args as any, account: key });
       note(`Simulated staging of ${sel.length} line(s) as agent ${key.slice(0, 8)}…: accepted as batch #${r.result}`, 'info');
       return { batchId: r.result as bigint, simulated: true };
     }
-    const r = await writeAndWait(pub, agent.client, agent.account, chain, { address: treasuryAddress!, abi: treasuryAbi, functionName: 'stageBatch', args }, track(`Agent stages ${sel.length} payment(s)`));
+    if (agentSigner.via === 'wallet') await wallet.ensureChain();
+    const r = await writeAndWait(pub, agentSigner.client, agentSigner.account, chain, { address: treasuryAddress!, abi: treasuryAbi, functionName: 'stageBatch', args }, track(`Agent stages ${sel.length} payment(s)`));
     toast('ok', 'Batch staged by the agent key. It now waits for your approval.', txLink(chain.id, r.transactionHash));
     await refresh();
     return { simulated: false, hash: r.transactionHash };
@@ -453,8 +465,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await refresh();
   };
   const cancelBatch = async (b: BatchView) => {
-    if (!agent) throw new Error('Only the agent key that staged the batch (or the owner) can withdraw it.');
-    await writeAndWait(pub, agent.client, agent.account, chain, { address: treasuryAddress!, abi: treasuryAbi, functionName: 'cancelBatch', args: [b.id, asLineTuple(b.lines)] }, track(`Agent withdraws batch #${b.id}`));
+    if (!agentSigner) throw new Error('Only the agent key that staged the batch (or the owner) can withdraw it.');
+    await writeAndWait(pub, agentSigner.client, agentSigner.account, chain, { address: treasuryAddress!, abi: treasuryAbi, functionName: 'cancelBatch', args: [b.id, asLineTuple(b.lines)] }, track(`Agent withdraws batch #${b.id}`));
     await refresh();
   };
   const revokeMandate = async (id: bigint, reason: string) => {
@@ -462,8 +474,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await refresh();
   };
   const revokeSelf = async (reason: string) => {
-    if (!agent) throw new Error('No agent key in this browser.');
-    await writeAndWait(pub, agent.client, agent.account, chain, { address: treasuryAddress!, abi: treasuryAbi, functionName: 'revokeSelf', args: [reason] }, track('Agent revokes its own key'));
+    if (!agentSigner) throw new Error('Connect the agent account or hold its session key in this browser.');
+    await writeAndWait(pub, agentSigner.client, agentSigner.account, chain, { address: treasuryAddress!, abi: treasuryAbi, functionName: 'revokeSelf', args: [reason] }, track('Agent revokes its own key'));
     await refresh();
   };
   const setPaused = async (p: boolean) => {
@@ -493,6 +505,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     wallet,
     role,
     agent,
+    agentSigner,
     createAgentKey,
     activeMandate,
     inbox,

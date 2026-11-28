@@ -181,7 +181,7 @@ function BatchApproval({ b }: { b: BatchView }) {
           <div className="flag review">
             <h4>Only the treasury owner can approve</h4>
             <p>
-              {app.wallet.account ? 'The connected wallet is not the owner of this treasury.' : 'Connect the owner wallet.'} {app.network === 'local' ? 'In the local sandbox, use “Use sandbox owner” at the top.' : ''}
+              {app.role === 'agent' ? 'You are connected as the agent account, which can only stage. Switch your wallet to the owner account to approve.' : app.wallet.account ? 'The connected wallet is not the owner of this treasury.' : 'Connect the owner wallet.'} {app.network === 'local' ? 'In the local sandbox, use “Use sandbox owner” at the top.' : ''}
             </p>
           </div>
         )}
@@ -208,7 +208,7 @@ function BatchApproval({ b }: { b: BatchView }) {
               <button className="btn danger small" disabled={app.role === 'viewer'} onClick={reject}>
                 Reject batch
               </button>
-              {app.agent && (
+              {app.agentSigner && (
                 <button className="btn ghost small" onClick={withdraw}>
                   Agent withdraws it
                 </button>

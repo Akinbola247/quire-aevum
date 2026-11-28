@@ -33,8 +33,6 @@ runs = 2048
 aevum = "${AEVUM_RPC_URL}"
 local = "http://127.0.0.1:8545"
 
-[etherscan]
-aevum = { key = "verifyContract", url = "https://explorer-test.qday.info/api", chain = 44005 }
 
 [lint]
 lint_on_build = false

@@ -225,6 +225,10 @@ async function main() {
   const rGrant = await send(owner, 'grantMandate', [params], { value: parseEther(net.name === 'local' ? '0.01' : '0.003') });
   rec('grantTempMandate', rGrant.transactionHash);
   const tempMandateId = (parseEventLogs({ abi: treasuryAbi, logs: rGrant.logs, eventName: 'MandateGranted' })[0] as any).args.mandateId as bigint;
+  if ((await pub.getBalance({ address: guardian.account.address })) < parseEther('0.001')) {
+    const h = await owner.client.sendTransaction({ account: owner.account, chain: net.chain, to: guardian.account.address, value: parseEther('0.003') });
+    await waitForReceipt(pub, h);
+  }
   rec('guardianRevoke', (await send(guardian, 'revokeMandate', [tempMandateId, 'Guardian drill: key reported lost'])).transactionHash);
   const tryLines = [{ payeeAgentId: directory[0].agentId, amount: centsToUnits(100), invoiceHash: keccak256(toHex(`revoked-attempt-${Date.now()}`)), ref: paymentRef('REVOKED-TEST') }];
   demo.revokedKeyReason = await reason('stageBatch', [tryLines, 'quire:revoked-key'], temp.account.address);

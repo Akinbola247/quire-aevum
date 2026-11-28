@@ -68,7 +68,7 @@ async function main() {
   for (const v of [...VENDORS, IMPOSTOR]) {
     if (state.vendors[v.key]?.agentId) continue;
     const w = net.wallet(keyOf(net, v.walletEnv));
-    await topUp(w.account.address, parseEther('0.004'), parseEther('0.01'), v.key);
+    await topUp(w.account.address, parseEther('0.002'), parseEther('0.004'), v.key);
     const draft = registrationFile({
       name: v.name,
       description: v.description,
@@ -92,7 +92,7 @@ async function main() {
   const scale = (usd: number) => centsToUnits(Math.round(usd * 100));
   const pqThreshold = scale(10_000);
   if (!state.treasury) {
-    const rc = await send(deployer, { address: contracts.treasuryFactory, abi: factoryAbi, functionName: 'createTreasury', args: [guardian.account.address, pqThreshold, keccak256(toHex('larkspur-analytics'))] }, 'createTreasury');
+    const rc = await send(deployer, { address: contracts.treasuryFactory, abi: factoryAbi, functionName: 'createTreasury', args: [guardian.account.address, pqThreshold, keccak256(toHex(`larkspur-analytics:${Date.now()}`))] }, 'createTreasury');
     const ev = parseEventLogs({ abi: factoryAbi, logs: rc.logs, eventName: 'TreasuryCreated' })[0] as any;
     state.treasury = { address: ev.args.treasury, owner: deployer.account.address, guardian: guardian.account.address, organisation: BUYER.name, createdTx: rc.transactionHash, createdBlock: rc.blockNumber.toString() };
     save();
@@ -150,7 +150,7 @@ async function main() {
     state.mandate = { id: ev.args.mandateId.toString(), grantTx: rc.transactionHash, perTxCapUsd: 5000, dailyCapUsd: 20000, expiry: params.expiry.toString() };
     save();
   }
-  await topUp(agent.account.address, parseEther('0.02'), parseEther('0.05'), 'agent key');
+  await topUp(agent.account.address, parseEther('0.01'), parseEther('0.02'), 'agent key');
 
   // ---------------------------------------------------------------- funding (EIP-2612 permit deposit)
   const token = contracts.token as `0x${string}`;
@@ -190,8 +190,8 @@ async function main() {
     const code = await pub.getCode({ address: contracts.entryPoint });
     if (code && code !== '0x') {
       const dep = (await pub.readContract(tw('getDeposit') as any)) as bigint;
-      if (dep < parseEther('0.05')) {
-        const rc = await send(deployer, tw('addDeposit', [], parseEther('0.1')), 'EntryPoint deposit');
+      if (dep < parseEther('0.01')) {
+        const rc = await send(deployer, tw('addDeposit', [], parseEther('0.03')), 'EntryPoint deposit');
         state.txs.entryPointDeposit = rc.transactionHash;
         save();
       }

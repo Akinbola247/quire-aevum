@@ -30,4 +30,6 @@ for p in identityRegistry reputationRegistry validationRegistry; do
   v "$(get $J "['$p']")" src/erc8004/ERC8004Bootstrap.sol:ERC8004Proxy --guess-constructor-args --rpc-url https://rpc-test.qday.info
 done
 v "$(get $J "['treasuryFactory']")" src/TreasuryFactory.sol:TreasuryFactory --guess-constructor-args --rpc-url https://rpc-test.qday.info
-v "$(get $S "['treasury']['address']")" src/diamond/TreasuryDiamond.sol:TreasuryDiamond --guess-constructor-args --rpc-url https://rpc-test.qday.info
+# factory-created diamond: constructor args rebuilt from the factory's stored cuts and init arguments
+ARGS=$(cd "$ROOT/app" && npx tsx scripts/diamond-ctor-args.ts --network=aevum "$(get $S "['treasury']['guardian']")" 1000000 "$(get $S "['treasury']['owner']")" 2>/dev/null | tail -1)
+v "$(get $S "['treasury']['address']")" src/diamond/TreasuryDiamond.sol:TreasuryDiamond --constructor-args "$ARGS"

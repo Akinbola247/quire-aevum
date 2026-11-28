@@ -13,10 +13,12 @@ const ex = 'https://explorer-test.qday.info';
 const a = (x?: string) => (x ? `[\`${x}\`](${ex}/address/${x})` : '—');
 const t = (x?: string) => (x ? `[\`${x.slice(0, 12)}…${x.slice(-6)}\`](${ex}/tx/${x})` : '—');
 const C = s.contracts;
+const R = s.rehearsal ?? {};
 const addr = [
   '| Contract | Address | Notes |',
   '|---|---|---|',
-  `| **Demo TreasuryDiamond** (${s.treasury?.organisation ?? ''}) | ${a(s.treasury?.address)} | owner ${a(s.treasury?.owner)}, guardian ${a(s.treasury?.guardian)} |`,
+  `| **Live demo TreasuryDiamond** (${s.treasury?.organisation ?? ''}) | ${a(s.treasury?.address)} | owner ${a(s.treasury?.owner)}, guardian ${a(s.treasury?.guardian)}; kept fresh for the wallet walkthrough |`,
+  ...(s.rehearsal?.treasury ? [`| Scripted-run TreasuryDiamond | ${a(s.rehearsal.treasury.address)} | the end-to-end run below settled the sample invoices here |`] : []),
   `| TreasuryFactory | ${a(C.treasuryFactory)} | one diamond per organisation |`,
   `| ERC-8004 IdentityRegistry (proxy) | ${a(C.identityRegistry)} | impl ${a(C.identityImpl)} |`,
   `| ERC-8004 ReputationRegistry (proxy) | ${a(C.reputationRegistry)} | impl ${a(C.reputationImpl)} |`,
@@ -29,7 +31,9 @@ const addr = [
 ].join('\n');
 
 const rows: [string, string | undefined][] = [
-  ['Treasury created by the factory', s.treasury?.createdTx],
+  ['Scripted-run treasury created', R.treasury?.createdTx],
+  ['Scripted-run history batch executed', R.history?.executeTx],
+  ['Live demo treasury created by the factory', s.treasury?.createdTx],
   ['AI agent identity minted (ERC-8004)', s.agent?.registerTx],
   ['Session key bound as agentWallet', s.agent?.bindTx],
   ['Mandate granted', s.mandate?.grantTx],
@@ -40,18 +44,19 @@ const rows: [string, string | undefined][] = [
   ['History batch executed (reputation written)', s.history?.executeTx],
   ...Object.entries<string>(s.vendors ?? {}).map(([, v]: any): [string, string] => [`Vendor self-registration: ${v.name}`, v.registerTx]),
 ];
-const d = s.demo?.txs ?? {};
+const d = (R.demo ?? s.demo)?.txs ?? {};
+const dm = R.demo ?? s.demo ?? {};
 const demoRows: [string, string | undefined][] = [
   ['Injected instruction forced through: **reverts** (PayeeNotAllowed)', d.forcedFraudStage_reverted],
-  [`Agent stages ${s.demo?.batchTotal ?? ''} batch #${s.demo?.batchId ?? ''} (${s.demo?.stagedVia ?? ''})`, d.stageBatch],
-  [`Executed with owner EIP-712 + WOTS key #${s.demo?.pqLeaf ?? ''}`, d.executeBatch],
+  [`Agent stages ${dm.batchTotal ?? ''} batch #${dm.batchId ?? ''} (${dm.stagedVia === 'erc4337-bundler' ? 'ERC-4337 UserOperation via the QDay bundler, gas paid from the treasury deposit' : dm.stagedVia ?? ''})`, d.stageBatch],
+  [`Executed: owner EIP-712 approval + WOTS one-time key #${dm.pqLeaf ?? ''}, 7 payments`, d.executeBatch],
   ['Temporary agent identity minted', d.registerTempAgent],
   ['WOTS pre-authorisation of the new mandate', d.pqAuthorize_grantMandate],
   ['Temporary mandate granted', d.grantTempMandate],
   ['Guardian revokes it instantly', d.guardianRevoke],
   ['Revoked key tries to stage: **reverts** (MandateRevoked)', d.revokedKeyStage_reverted],
 ];
-const txs = ['| Step | Transaction |', '|---|---|', ...[...demoRows, ...rows].filter(([, h]) => h).map(([l, h]) => `| ${l} | ${t(h)} |`)].join('\n') + (s.demo?.userOpHash ? `\n\nERC-4337 UserOperation hash: \`${s.demo.userOpHash}\`` : '');
+const txs = ['| Step | Transaction |', '|---|---|', ...[...demoRows, ...rows].filter(([, h]) => h).map(([l, h]) => `| ${l} | ${t(h)} |`)].join('\n') + (dm.userOpHash ? `\n\nERC-4337 UserOperation hash: \`${dm.userOpHash}\`` : '');
 
 let readme = readFileSync(join(REPO, 'README.md'), 'utf8');
 readme = readme.replace(/<!-- ADDRESSES:START -->[\s\S]*<!-- ADDRESSES:END -->/, `<!-- ADDRESSES:START -->\n${addr}\n<!-- ADDRESSES:END -->`);

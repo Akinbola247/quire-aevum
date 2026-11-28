@@ -283,13 +283,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [directory, activeMandate, treasuryAddress, pub],
   );
 
-  const runAnalysis = useCallback(
-    async (entries: InboxEntry[]) => {
-      const items: InboxItem[] = entries.filter((e) => e.status === 'done' && e.doc && e.invoice).map((e) => ({ doc: e.doc!, source: e.source!, invoice: e.invoice! }));
-      setLines(await analyse(items, analysisCtx()));
-    },
-    [analysisCtx],
-  );
+  // Always analyse with the *latest* directory and mandate, even when a long ingestion started before they loaded.
+  const ctxRef = useRef(analysisCtx);
+  useEffect(() => {
+    ctxRef.current = analysisCtx;
+  }, [analysisCtx]);
+  const runAnalysis = useCallback(async (entries: InboxEntry[]) => {
+    const items: InboxItem[] = entries.filter((e) => e.status === 'done' && e.doc && e.invoice).map((e) => ({ doc: e.doc!, source: e.source!, invoice: e.invoice! }));
+    setLines(await analyse(items, ctxRef.current()));
+  }, []);
 
   const extract = useCallback(
     async (source: IngestedDoc, doc: IngestedDoc): Promise<ExtractedInvoice> => {
@@ -345,10 +347,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const reanalyse = useCallback(async () => runAnalysis(inbox), [inbox, runAnalysis]);
   useEffect(() => {
-    if (inbox.some((e) => e.status === 'done')) runAnalysis(inbox);
+    if (inboxRef.current.some((e) => e.status === 'done')) runAnalysis(inboxRef.current);
     // re-run when the directory/mandate arrive
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [directory, activeMandate]);
+  }, [directory, activeMandate, runAnalysis]);
 
   // ------------------------------------------------------------ chain actions
   const requireOwnerClient = () => {

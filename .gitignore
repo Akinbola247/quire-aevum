@@ -24,3 +24,7 @@ demo/**/*.webm
 demo/**/*.mov
 demo/*.mp4
 demo/*.webm
+
+# Local-only drafts
+SUBMISSION.md
+DEMO_SCRIPT.md

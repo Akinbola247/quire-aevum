@@ -182,7 +182,7 @@ async function main() {
       const rc = await send(deployer, tw('depositWithPermit', [deployer.account.address, amount, deadline, v, r, s]), `depositWithPermit ${amount}`);
       state.txs.fund = [...(state.txs.fund ?? []), rc.transactionHash];
       save();
-    } else log('deployer has no tUSD8 to deposit yet (see FUNDING_NEEDED.md)');
+    } else log('deployer has no tUSD8 to deposit yet (claim at https://faucet.qday.info)');
   }
 
   // ---------------------------------------------------------------- ERC-4337: EntryPoint deposit so the agent can stage gaslessly

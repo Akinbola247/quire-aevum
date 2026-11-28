@@ -17,6 +17,7 @@ import type { ExtractedInvoice, IngestedDoc, PayableLine } from '../lib/types';
 import { centsToUnits } from '../lib/money';
 import { buildTree, sign, verify, hex, fromHex, type WotsTree } from '../lib/pq/wots';
 import { useWallet, type WalletState } from './wallet';
+import previewDirectory from '../config/preview/directory.json';
 
 export type Engine = 'rules' | 'webllm' | 'endpoint';
 
@@ -167,7 +168,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // ------------------------------------------------------------ loading
   const refresh = useCallback(async () => {
-    if (!deployment || !treasuryAddress) return;
+    if (!deployment) {
+      // No contracts on this network yet: use the bundled preview of the vendor directory so document checks
+      // still resolve payees. Marked as a preview in the UI; nothing can be staged or paid.
+      setDirectory(previewDirectory.map((v) => ({ ...v, agentId: BigInt(v.agentId), wallet: v.wallet as `0x${string}`, role: 'vendor' as const })));
+      return;
+    }
+    if (!treasuryAddress) return;
     setLoading(true);
     setLoadError(undefined);
     try {

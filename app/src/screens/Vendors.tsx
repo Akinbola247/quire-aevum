@@ -26,6 +26,12 @@ export function Vendors() {
           record each settlement.
         </p>
       </header>
+      {!app.deployment && app.directory.length > 0 && (
+        <div className="flag review">
+          <h4>Preview directory</h4>
+          <p>The contracts are not deployed on this network yet, so this is the list the deployment will register (same names, domains and public wallets). Agent ids are provisional.</p>
+        </div>
+      )}
       {app.directory.length === 0 ? (
         <div className="empty">{app.loading ? 'Reading the registry…' : 'No identities found on this network.'}</div>
       ) : (

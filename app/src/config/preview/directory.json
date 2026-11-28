@@ -1,0 +1,127 @@
+[
+  {
+    "agentId": "0",
+    "name": "Halloran & Pike",
+    "legalName": "Halloran & Pike Fixture Works Ltd",
+    "wallet": "0x3E2524E9b3A707f35160d3208eD40443c947C033",
+    "emailDomains": [
+      "halloranpike.example"
+    ],
+    "taxId": "TX-HP-2914471",
+    "aliases": [
+      "Halloran and Pike",
+      "H&P Fixture Works"
+    ],
+    "description": "Office joinery and fit-out contractor.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "1",
+    "name": "Brindlewood Courier Co.",
+    "legalName": "Brindlewood Courier Co.",
+    "wallet": "0xb0b3Fc13a4c02e6805De79796090cadDD12D3822",
+    "emailDomains": [
+      "brindlewood-courier.example"
+    ],
+    "taxId": "TX-BWC-5530192",
+    "aliases": [
+      "Brindlewood Courier",
+      "Brindlewood"
+    ],
+    "description": "Same-day courier and document logistics.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "2",
+    "name": "Mossgiel Data Laboratory",
+    "legalName": "Mossgiel Data Laboratory LLP",
+    "wallet": "0x61A53B520e75aD0B3d36cf395655734e01f31444",
+    "emailDomains": [
+      "mossgiel-lab.example"
+    ],
+    "taxId": "TX-MDL-8802213",
+    "aliases": [
+      "Mossgiel Data Lab",
+      "Mossgiel"
+    ],
+    "description": "Rented GPU time and data labelling.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "3",
+    "name": "Ostrander Lamp & Signal",
+    "legalName": "Ostrander Lamp & Signal Co.",
+    "wallet": "0xF58271d41F2ea651C4c058AF16D5B97D1AF8B017",
+    "emailDomains": [
+      "ostrander-signal.example"
+    ],
+    "taxId": "TX-OLS-4410957",
+    "aliases": [
+      "Ostrander Lamp and Signal",
+      "Ostrander"
+    ],
+    "description": "Commercial lighting and safety signage.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "4",
+    "name": "Quillfeather Translation Bureau",
+    "legalName": "Quillfeather Translation Bureau",
+    "wallet": "0x46e0737260fd0742352656EbDA2af8E04f490A6b",
+    "emailDomains": [
+      "quillfeather.example"
+    ],
+    "taxId": "TX-QTB-3370018",
+    "aliases": [
+      "Quillfeather",
+      "Quillfeather Translations"
+    ],
+    "description": "Technical and legal translation.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "5",
+    "name": "Tamsin Okafor Design Studio",
+    "legalName": "Tamsin Okafor Design Studio",
+    "wallet": "0x94634285f10EaFDa8825a81ddeD4802fEE45aee3",
+    "emailDomains": [
+      "tamsinokafor.example"
+    ],
+    "taxId": "TX-TOD-6650044",
+    "aliases": [
+      "Tamsin Okafor Design",
+      "TOD Studio"
+    ],
+    "description": "Independent brand and editorial designer.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "6",
+    "name": "Verdigris Coffee Provisioners",
+    "legalName": "Verdigris Coffee Provisioners Ltd",
+    "wallet": "0x67505F8faCF370B79D7574bde080C706794DFC0D",
+    "emailDomains": [
+      "verdigris-coffee.example"
+    ],
+    "taxId": "TX-VCP-1209883",
+    "aliases": [
+      "Verdigris Coffee",
+      "Verdigris"
+    ],
+    "description": "Office coffee and pantry supplies.",
+    "role": "vendor"
+  },
+  {
+    "agentId": "7",
+    "name": "Brindlewood Courier Company",
+    "legalName": "Brindlewood Courier Company Ltd",
+    "wallet": "0xfB05A31A0b253eE90F0dCC15FC634141183982fc",
+    "emailDomains": [
+      "brindlewood-couriers.example"
+    ],
+    "taxId": "TX-BWC-5530199",
+    "aliases": [],
+    "description": "Courier services.",
+    "role": "vendor"
+  }
+]

@@ -222,6 +222,10 @@ npx tsx scripts/demo-run.ts --network=aevum   # scripted end-to-end run, records
 ../scripts/verify-aevum.sh                    # Blockscout source verification
 ```
 
+### B2. Wallet walkthrough on Aevum (MetaMask)
+
+Open https://akinbola247.github.io/quire-aevum/, connect MetaMask (the app adds/switches to chain 44005). The owner account approves; the agent's session key can be the agent account selected in MetaMask (stages only), or a session key the owner grants in-app under Mandates (generated and kept in the browser's local storage, scoped by its mandate). The site never contains a private key. Step-by-step runbook and account roles: [DEMO_SCRIPT.md](DEMO_SCRIPT.md#recording-the-wallet-walkthrough-on-aevum-metamask).
+
 ### C. Tests
 
 ```bash
@@ -229,6 +233,7 @@ cd contracts && forge test                    # 90 tests: unit, fuzz (512 runs),
 forge test --gas-report
 cd ../app && npx vitest run                   # extraction + risk on the real sample files (incl. OCR), reconciliation + exports
 npx tsx scripts/e2e-flow.ts http://localhost:5173/ ./out   # browser end-to-end on the sandbox (Playwright)
+npx tsx scripts/e2e-wallet.ts http://localhost:5173/ ./out --network=local   # same journey through an injected EIP-1193 wallet (owner + agent accounts)
 ```
 
 Invariants (`contracts/test/Invariant.t.sol`): daily cap never exceeded · conservation (treasury outflow == settled) · no invoice settled twice · revoked key can neither stage nor execute · fraudster identity never staged or paid.

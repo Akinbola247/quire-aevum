@@ -1,3 +1,9 @@
+# Funding: resolved
+
+Funded on 2026-11-28 (1 QDAY + 5 tUSD8 to the deployer). Deployment, seeding, verification and the scripted live run used about 0.15 QDAY and 3.2 tUSD8; the fresh demo treasury holds 1.794475 tUSD8 for the wallet walkthrough. No further funding is needed unless the walkthrough is repeated more than once (each run of the sample batch needs ~1.42 tUSD8: claim 1 tUSD8/day to `0x6f5aB0EC5755b025978087D45F6c842B61eAD24A` and deposit it from the Desk).
+
+---
+
 # Funding needed (testnet only, no real money)
 
 Status checked 2026-11-27 on Aevum testnet (chain 44005): every Quire wallet has **0 QDAY and 0 tUSD8**.

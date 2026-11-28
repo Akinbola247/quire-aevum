@@ -25,3 +25,36 @@ Timeline with tx hashes, PQ key consumed, per-payment remittance PDF. Mention th
 
 **3:40 · Control (`/#/mandates`, `/#/audit`)**
 Caps, 24h allowance, expiry countdown, allowlist, *Revoke now* (instant; also kills staged batches), the PQ key map, the agent's ERC-8004 validation record. Audit trail: every event with explorer links. Close on: "The model proposes. The registry disposes."
+
+---
+
+## Recording the wallet walkthrough on Aevum (MetaMask)
+
+URL: **https://akinbola247.github.io/quire-aevum/** (use a fresh browser profile so no old Quire settings are stored).
+
+MetaMask, with the shared testnet mnemonic imported:
+
+| MetaMask account | Index | Address | Role in Quire |
+|---|---|---|---|
+| Account 1 | 0 | `0x6f5aB0EC5755b025978087D45F6c842B61eAD24A` | Treasury **owner**: approves (EIP-712), co-signs (PQ), executes |
+| Account 4 | 3 | `0x82D7DF3F1B26da1ffaA37B746C14EC25d01c3Bb9` | **AI agent session key** (mandate #1, ERC-8004 agent #10): stages only |
+| Account 13 | 12 | `0x753BE74DB4aE41c809eed0c9313916F2Dfb168fB` | Guardian (optional): pause / revoke |
+
+Demo treasury: `0x6e665e6A0505de34264bb05F746F86e44451D72B` (fresh: only the October history batch; holds 1.794475 tUSD8; the batch needs 1.416775).
+Post-quantum key file (secret, not in the repo): `/Users/apple/Desktop/multihack/.secrets/quire-pq-keyfile-aevum.json`.
+
+1. Landing `/#/` → *Open the desk*.
+2. *Connect wallet* → MetaMask → Account 1. Quire asks MetaMask to add and switch to **QDay Aevum Testnet (44005)**; approve both. The badge shows **OW owner**.
+3. *Settings* (`/#/settings`) → *Import a PQ key file* → choose the key file above → reload the page. "Post-quantum key file: present".
+4. *Inbox* → *Load the sample folder (11 files)*. Wait until every row says Read (OCR takes a few seconds). Optional: open `10-brindlewood-BWC-88240-URGENT.eml` to show hidden text and flags.
+5. *Review*: seven lines payable, $14,167.75. Show *Simulate the forced payment* (refused: vendor agent #7 not on the allowlist).
+6. In MetaMask switch to **Account 4** (agent). The badge shows **AG agent** and the button *Agent stages 7 payment(s)* appears ("Signed by the agent account in your wallet"). Click it → confirm the transaction in MetaMask. Quire moves to Approve.
+7. Switch MetaMask back to **Account 1** (owner). On *Approve*, click *Approve, co-sign and pay*:
+   - MetaMask shows the **EIP-712 `ApproveBatch`** request (batch id, lines hash, total, deadline) → *Sign*;
+   - the browser produces the **WOTS post-quantum co-signature** (one-time key #0);
+   - MetaMask asks to send `executeBatch` → *Confirm*. Stamp: SETTLED.
+8. *Settlement* → open the batch: timeline with tx hashes (explorer links), PQ key consumed, per-payment *Receipt* PDFs.
+9. *Reconcile* → *Load the sample ERP export*: 7 matched, 5 discrepancies in plain words → *Xero statement* and *PDF report* downloads.
+10. *Mandates* (caps, expiry, allowlist, revoke, PQ key map) and *Audit trail* (every event with explorer links). Do not revoke mandate #1 if you want to re-run.
+
+The same journey is automated with an injected EIP-1193 wallet in `app/scripts/e2e-wallet.ts` (full run on the sandbox; read-only `--smoke` on Aevum).

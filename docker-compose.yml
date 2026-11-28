@@ -1,0 +1,8 @@
+services:
+  quire:
+    build: .
+    ports:
+      - "8080:8080" # app
+      - "8545:8545" # local chain (the browser talks to it directly)
+    environment:
+      PUBLIC_RPC: http://localhost:8545

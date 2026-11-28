@@ -1,0 +1,6 @@
+.env
+**/node_modules
+app/dist
+contracts/out
+contracts/cache
+demo/*.webm

@@ -110,3 +110,58 @@ export async function auditReportPdf(rows: ReconRow[], meta: ReportMeta): Promis
   }
   return pdf.save();
 }
+
+export interface ReceiptData {
+  organisation: string;
+  treasury: string;
+  vendorName: string;
+  vendorAgentId: string;
+  payee: string;
+  reference: string;
+  amountUsd: string;
+  amountToken: string;
+  batchId: string;
+  lineIndex: number;
+  invoiceHash: string;
+  txHash: string;
+  explorerTx?: string;
+  settledAt?: string;
+}
+
+/** One-page payment receipt (remittance advice) for a single PaymentSettled event. */
+export async function receiptPdf(r: ReceiptData): Promise<Uint8Array> {
+  const pdf = await PDFDocument.create();
+  pdf.setTitle(`Remittance advice ${r.reference}`);
+  const page = pdf.addPage([595, 420]);
+  const serif = await pdf.embedFont(StandardFonts.TimesRomanBold);
+  const sans = await pdf.embedFont(StandardFonts.Helvetica);
+  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const mono = await pdf.embedFont(StandardFonts.Courier);
+  let y = 370;
+  page.drawText('Quire', { x: 40, y, size: 22, font: serif, color: ACCENT });
+  page.drawText('REMITTANCE ADVICE', { x: 380, y: y + 4, size: 12, font: bold, color: INK });
+  y -= 18;
+  page.drawLine({ start: { x: 40, y }, end: { x: 555, y }, thickness: 1, color: INK });
+  y -= 24;
+  const rows: [string, string, PDFFont][] = [
+    ['Paid by', r.organisation, sans],
+    ['Treasury', r.treasury, mono],
+    ['Paid to', `${r.vendorName} (ERC-8004 agent #${r.vendorAgentId})`, sans],
+    ['Registered wallet', r.payee, mono],
+    ['Reference', r.reference, bold],
+    ['Amount', `${r.amountUsd}  (${r.amountToken} tUSD8)`, bold],
+    ['Batch / line', `#${r.batchId} / ${r.lineIndex}`, sans],
+    ['Invoice key', r.invoiceHash, mono],
+    ['Transaction', r.txHash, mono],
+    ['Settled', r.settledAt ?? '', sans],
+  ];
+  for (const [k, v, f] of rows) {
+    page.drawText(k, { x: 40, y, size: 9, font: bold, color: MUTED });
+    page.drawText(safe(v), { x: 150, y, size: f === mono ? 8 : 10, font: f, color: INK });
+    y -= 20;
+  }
+  y -= 6;
+  if (r.explorerTx) page.drawText(safe(`Verify: ${r.explorerTx}`), { x: 40, y, size: 7.5, font: mono, color: MUTED });
+  page.drawText('This payment was settled on QDay Aevum testnet by the treasury contract after owner approval.', { x: 40, y: 30, size: 8, font: sans, color: MUTED });
+  return pdf.save();
+}

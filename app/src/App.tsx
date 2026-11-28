@@ -1,122 +1,81 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// Multipage app. Hash routing so every deep link and refresh works on GitHub Pages static hosting
+// (e.g. /#/inbox/abc or /#/vendors/3), with no server rewrites needed.
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, type JSX } from 'react';
+import { AppProvider } from './state/app';
+import { Layout, SiteLayout } from './components/Layout';
+import { Landing } from './screens/Landing';
+import { Desk } from './screens/Desk';
+import { Inbox } from './screens/Inbox';
+import { InboxDoc } from './screens/InboxDoc';
+import { Review } from './screens/Review';
+import { Approve } from './screens/Approve';
+import { Settlement } from './screens/Settlement';
+import { SettlementBatch } from './screens/SettlementBatch';
+import { Reconcile } from './screens/Reconcile';
+import { Mandates } from './screens/Mandates';
+import { Vendors } from './screens/Vendors';
+import { VendorDetail } from './screens/VendorDetail';
+import { Audit } from './screens/Audit';
+import { Docs } from './screens/Docs';
+import { Settings } from './screens/Settings';
+import { NotFound } from './screens/NotFound';
 
-function App() {
-  const [count, setCount] = useState(0)
+const TITLES: [RegExp, string][] = [
+  [/^\/$/, 'Quire · the AP desk that can’t be talked into paying the wrong person'],
+  [/^\/desk/, 'Desk'],
+  [/^\/inbox\/./, 'Document'],
+  [/^\/inbox/, 'Inbox'],
+  [/^\/review/, 'Review'],
+  [/^\/approve/, 'Approve'],
+  [/^\/settlement\/./, 'Batch'],
+  [/^\/settlement/, 'Settlement'],
+  [/^\/reconcile/, 'Reconcile'],
+  [/^\/mandates/, 'Mandates'],
+  [/^\/vendors\/./, 'Vendor'],
+  [/^\/vendors/, 'Vendors'],
+  [/^\/audit/, 'Audit trail'],
+  [/^\/docs/, 'Docs'],
+  [/^\/settings/, 'Settings'],
+];
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function TitleAndScroll() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const t = TITLES.find(([rx]) => rx.test(pathname))?.[1] ?? 'Quire';
+    document.title = t.startsWith('Quire') ? t : `${t} · Quire`;
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
 }
 
-export default App
+const app = (el: JSX.Element) => <Layout>{el}</Layout>;
+const site = (el: JSX.Element) => <SiteLayout>{el}</SiteLayout>;
+
+export default function App() {
+  return (
+    <AppProvider>
+      <HashRouter>
+        <TitleAndScroll />
+        <Routes>
+          <Route path="/" element={site(<Landing />)} />
+          <Route path="/docs" element={site(<Docs />)} />
+          <Route path="/desk" element={app(<Desk />)} />
+          <Route path="/inbox" element={app(<Inbox />)} />
+          <Route path="/inbox/:docId" element={app(<InboxDoc />)} />
+          <Route path="/review" element={app(<Review />)} />
+          <Route path="/approve" element={app(<Approve />)} />
+          <Route path="/settlement" element={app(<Settlement />)} />
+          <Route path="/settlement/:batchId" element={app(<SettlementBatch />)} />
+          <Route path="/reconcile" element={app(<Reconcile />)} />
+          <Route path="/mandates" element={app(<Mandates />)} />
+          <Route path="/vendors" element={app(<Vendors />)} />
+          <Route path="/vendors/:agentId" element={app(<VendorDetail />)} />
+          <Route path="/audit" element={app(<Audit />)} />
+          <Route path="/settings" element={app(<Settings />)} />
+          <Route path="*" element={site(<NotFound />)} />
+        </Routes>
+      </HashRouter>
+    </AppProvider>
+  );
+}

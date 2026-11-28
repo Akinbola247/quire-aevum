@@ -64,7 +64,7 @@ async function rpcLogs(client: PublicClient, address: `0x${string}`, fromBlock: 
     const end = start + step - 1n > toBlock ? toBlock : start + step - 1n;
     const logs: Log[] = await client.getLogs({ address, fromBlock: start, toBlock: end });
     for (const l of logs) {
-      out.push({ address: l.address, topics: l.topics as `0x${string}`[], data: l.data, blockNumber: l.blockNumber!, transactionHash: l.transactionHash!, logIndex: l.logIndex! });
+      out.push({ address: l.address, topics: l.topics as unknown as `0x${string}`[], data: l.data, blockNumber: l.blockNumber!, transactionHash: l.transactionHash!, logIndex: l.logIndex! });
     }
   }
   return out;
@@ -95,7 +95,7 @@ export function decodeLogs<T = any>(abi: Abi | readonly unknown[], logs: RawLog[
   for (const l of logs) {
     try {
       const d = decodeEventLog({ abi: abi as Abi, topics: l.topics as any, data: l.data, strict: false });
-      out.push({ ...l, eventName: d.eventName as string, args: d.args as T });
+      out.push({ ...l, eventName: (d.eventName ?? "") as unknown as string, args: d.args as unknown as T });
     } catch {
       /* not ours */
     }

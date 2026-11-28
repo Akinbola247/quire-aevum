@@ -17,3 +17,10 @@ demo/*.webm.tmp
 test-results/
 playwright-report/
 contracts/broadcast/
+
+# Demo recordings live outside the repo
+demo/**/*.mp4
+demo/**/*.webm
+demo/**/*.mov
+demo/*.mp4
+demo/*.webm

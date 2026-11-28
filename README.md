@@ -10,7 +10,7 @@ A native AI assistant on QDay **Aevum** that reads messy invoices on your device
 | | |
 |---|---|
 | Live app | https://akinbola247.github.io/quire-aevum/ (multipage, hash routes: `/#/desk`, `/#/inbox`, `/#/vendors`, `/#/docs`, …) |
-| Demo video | [`demo/quire-walkthrough.webm`](demo/) (recorded with Playwright) · script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md) |
+| Demo video | [`demo/local/quire-walkthrough.webm`](demo/local/quire-walkthrough.webm) (Playwright recording of the full flow on the sandbox; screenshots alongside) · narration script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md) |
 | Run locally, no secrets | `docker compose up --build` → http://localhost:8080 |
 | Network | QDay Aevum testnet, chain `44005`, RPC `https://rpc-test.qday.info`, explorer `https://explorer-test.qday.info` |
 | Track | Native AI Assistants (Aevum Builder Challenge #1) |

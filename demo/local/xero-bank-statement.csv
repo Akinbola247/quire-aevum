@@ -1,0 +1,11 @@
+*Date,*Amount,Payee,Description,Reference,Cheque No.,Analysis code,Transaction type,Account code,Tax type
+28/11/2026,-2940.00,Mossgiel Data Laboratory LLP,tUSD8 settlement batch 2 line 2; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,MDL-2026-117,,batch-2,Debit,6550,Tax Exempt
+28/11/2026,-1412.75,Ostrander Lamp & Signal Co.,tUSD8 settlement batch 2 line 3; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,OLS-5530,,batch-2,Debit,6400,Tax Exempt
+28/11/2026,-3200.00,Tamsin Okafor Design Studio,tUSD8 settlement batch 2 line 5; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,TOD-044,,batch-2,Debit,,Tax Exempt
+28/11/2026,-840.00,Quillfeather Translation Bureau,tUSD8 settlement batch 1 line 0; tx local/tx/0x75e3e74c050397177504be908a5bfe5a3e3ff4aa60629a4e139430a4909fb4fb,QTB-0902,,batch-1,Debit,6620,Tax Exempt
+28/11/2026,-910.00,Quillfeather Translation Bureau,tUSD8 settlement batch 1 line 1; tx local/tx/0x75e3e74c050397177504be908a5bfe5a3e3ff4aa60629a4e139430a4909fb4fb,QTB-0915,,batch-1,Debit,6620,Tax Exempt
+28/11/2026,-305.25,Verdigris Coffee Provisioners Ltd,tUSD8 settlement batch 1 line 2; tx local/tx/0x75e3e74c050397177504be908a5bfe5a3e3ff4aa60629a4e139430a4909fb4fb,VCP-77011,,batch-1,Debit,6810,Tax Exempt
+28/11/2026,-4250.00,Halloran & Pike Fixture Works Ltd,tUSD8 settlement batch 2 line 0; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,HP-2041,,batch-2,Debit,6400,Tax Exempt
+28/11/2026,-1186.40,Brindlewood Courier Co.,tUSD8 settlement batch 2 line 1; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,BWC-88213,,batch-2,Debit,6230,Tax Exempt
+28/11/2026,-860.00,Quillfeather Translation Bureau,tUSD8 settlement batch 2 line 4; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,QTB-0931,,batch-2,Debit,6620,Tax Exempt
+28/11/2026,-318.60,Verdigris Coffee Provisioners Ltd,tUSD8 settlement batch 2 line 6; tx local/tx/0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202,VCP-77120,,batch-2,Debit,6810,Tax Exempt

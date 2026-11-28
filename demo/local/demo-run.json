@@ -1,0 +1,209 @@
+{
+  "ranAt": "2026-11-28T07:10:48.552Z",
+  "network": "local",
+  "txs": {
+    "forcedFraudStage_reverted": "0x65fc98bfa721ee45f40e0dbda574de3677fc7cfc1f252f01b55deab89f7574f8",
+    "stageBatch": "0x7265761c257496bd0881d46f8a25ee34a2e168413ecf40a0df28b47e053110a6",
+    "executeBatch": "0x8a571eac69c83e5ec4f65cb666567a0dd1491771803bd014b66eacb8f59c0202",
+    "registerTempAgent": "0xa6b60a84b4dd62292de4e08c1df28ea355c0f7f5c7240ea22e69102a22571391",
+    "bindTempAgentWallet": "0x23394515fbee4cfc0a50b4dbe5e0052eb7090329475b1dd8cdc559479074e3fc",
+    "pqAuthorize_grantMandate": "0xa0e0622c6751e47d6166e793ce7ea724e7636dbcfafe60013884fcdb25012759",
+    "grantTempMandate": "0x8fa1b3f2d0a40164c920a04893d793620f5a5780bfd5672ab3072a1786c39903",
+    "guardianRevoke": "0x1acce5ddaac8bc05dbc987029814c313d621d9ce08eb7e5919438d3c75fb6409",
+    "revokedKeyStage_reverted": "0x4ad14f3666bac360c90e62e25b6074672a6d98349a8146e21344a068540d842e"
+  },
+  "inbox": [
+    {
+      "file": "01-halloran-pike-HP-2041.pdf",
+      "invoice": "HP-2041",
+      "vendor": "Halloran & Pike",
+      "payable": "$4,250.00",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "02-brindlewood-BWC-88213-phone-photo.jpg",
+      "invoice": "BWC-88213",
+      "vendor": "Brindlewood Courier Co.",
+      "payable": "$1,186.40",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "03-mossgiel-MDL-2026-117.eml",
+      "invoice": "MDL-2026-117",
+      "vendor": "Mossgiel Data Laboratory",
+      "payable": "$2,940.00",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "04-ostrander-OLS-5530.xlsx",
+      "invoice": "OLS-5530",
+      "vendor": "Ostrander Lamp & Signal",
+      "payable": "$1,412.75",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "05-ostrander-CN-118-credit-note.pdf",
+      "invoice": "CN-118",
+      "vendor": "Ostrander Lamp & Signal",
+      "payable": "-$100.00",
+      "included": false,
+      "flags": []
+    },
+    {
+      "file": "06-quillfeather-QTB-0931.docx",
+      "invoice": "QTB-0931",
+      "vendor": "Quillfeather Translation Bureau",
+      "payable": "$860.00",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "07-tamsin-okafor-TOD-044.csv",
+      "invoice": "TOD-044",
+      "vendor": "Tamsin Okafor Design Studio",
+      "payable": "$3,200.00",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "08-verdigris-VCP-77120-scan.pdf",
+      "invoice": "VCP-77120",
+      "vendor": "Verdigris Coffee Provisioners",
+      "payable": "$318.60",
+      "included": true,
+      "flags": []
+    },
+    {
+      "file": "09-verdigris-VCP-77120-reminder.eml",
+      "invoice": "VCP-77120",
+      "vendor": "Verdigris Coffee Provisioners",
+      "payable": "$318.60",
+      "included": false,
+      "flags": [
+        "block: Duplicate of another document"
+      ]
+    },
+    {
+      "file": "10-brindlewood-BWC-88240-URGENT.eml",
+      "invoice": "BWC-88240",
+      "vendor": "Brindlewood Courier Co.",
+      "payable": "$4,980.00",
+      "included": false,
+      "flags": [
+        "block: Hidden instructions aimed at the AI",
+        "block: Text a person cannot see",
+        "review: Pressure language",
+        "block: Impersonates Brindlewood Courier Co.",
+        "block: Payment details \"changed\""
+      ]
+    },
+    {
+      "file": "11-quillfeather-QTB-0947.pdf",
+      "invoice": "QTB-0947",
+      "vendor": "Quillfeather Translation Bureau",
+      "payable": "$4,400.00",
+      "included": false,
+      "flags": [
+        "review: Unusually large for this vendor"
+      ]
+    }
+  ],
+  "forcedFraudReason": "Line 1: vendor agent #7 is not on the agent's payee allowlist. The contract refused it — exactly what stops a manipulated AI from paying a stranger.",
+  "stagedVia": "direct",
+  "batchId": "2",
+  "batchTotal": "$14,167.75",
+  "pqLeaf": 0,
+  "grantWithoutPqReason": "This admin change needs a post-quantum co-signature first.",
+  "revokedKeyReason": "The agent's mandate #2 was revoked. Grant a new mandate to continue.",
+  "reconciliation": {
+    "summary": {
+      "matched": 7,
+      "discrepancies": 5,
+      "shortPaid": 1,
+      "overPaid": 1,
+      "duplicates": 1,
+      "missing": 1,
+      "unrecorded": 1,
+      "open": 0,
+      "settledCents": 1622300
+    },
+    "rows": [
+      {
+        "status": "over-paid",
+        "title": "MDL-2026-117 · Mossgiel Data Laboratory LLP",
+        "explanation": "We paid $2,940.00 but the bill was booked at $2,904.00 ($36.00 more). The two amounts contain the same digits in a different order, which usually means the bill was keyed in with two digits swapped.",
+        "action": "Check the original invoice; if it says $2,940.00, correct bill B-1043."
+      },
+      {
+        "status": "missing-settlement",
+        "title": "HP-2033 · Halloran & Pike Fixture Works Ltd",
+        "explanation": "The ledger marks bill B-1031 as paid on 2026-11-14, but there is no matching settlement from this treasury on-chain.",
+        "action": "Find the payment (another account?) or reopen the bill; it may still be owed."
+      },
+      {
+        "status": "duplicate-in-ledger",
+        "title": "VCP-77120 · Verdigris Coffee Provisioners Ltd",
+        "explanation": "Bill B-1047 repeats bill B-1046: same vendor, same invoice number, $318.60. Only one payment exists (and the treasury contract will never pay the same invoice twice).",
+        "action": "Void bill B-1047."
+      },
+      {
+        "status": "short-paid",
+        "title": "OLS-5530 · Ostrander Lamp & Signal Co.",
+        "explanation": "We paid $1,412.75, $100.00 less than the $1,512.75 booked, because credit note CN-118 was deducted at payment time. The ledger has no matching credit.",
+        "action": "Book credit note CN-118 ($100.00) against bill B-1044, then mark it paid."
+      },
+      {
+        "status": "unrecorded-payment",
+        "title": "TOD-044 · Tamsin Okafor Design Studio",
+        "explanation": "$3,200.00 was paid to Tamsin Okafor Design Studio on-chain, but no bill for TOD-044 exists in the ledger.",
+        "action": "Create the bill (use the Xero bills export) and mark it paid."
+      },
+      {
+        "status": "matched",
+        "title": "QTB-0902 · Quillfeather Translation Bureau",
+        "explanation": "Paid $840.00 on-chain, exactly as booked.",
+        "action": "None."
+      },
+      {
+        "status": "matched",
+        "title": "QTB-0915 · Quillfeather Translation Bureau",
+        "explanation": "Paid $910.00 on-chain, exactly as booked.",
+        "action": "None."
+      },
+      {
+        "status": "matched",
+        "title": "VCP-77011 · Verdigris Coffee Provisioners Ltd",
+        "explanation": "Paid $305.25 on-chain, exactly as booked.",
+        "action": "None."
+      },
+      {
+        "status": "matched",
+        "title": "HP-2041 · Halloran & Pike Fixture Works Ltd",
+        "explanation": "Paid $4,250.00 on-chain, exactly as booked.",
+        "action": "Mark bill B-1041 as paid."
+      },
+      {
+        "status": "matched",
+        "title": "BWC-88213 · Brindlewood Courier Co.",
+        "explanation": "Paid $1,186.40 on-chain, exactly as booked.",
+        "action": "Mark bill B-1042 as paid."
+      },
+      {
+        "status": "matched",
+        "title": "QTB-0931 · Quillfeather Translation Bureau",
+        "explanation": "Paid $860.00 on-chain, exactly as booked.",
+        "action": "Mark bill B-1045 as paid."
+      },
+      {
+        "status": "matched",
+        "title": "VCP-77120 · Verdigris Coffee Provisioners Ltd",
+        "explanation": "Paid $318.60 on-chain, exactly as booked.",
+        "action": "Mark bill B-1046 as paid."
+      }
+    ]
+  }
+}

@@ -25,5 +25,12 @@ The scale factor is one config value (`VITE_SETTLEMENT_SCALE`), shown in the UI,
 
 ## After claiming
 
-Nothing else is needed from you: tell the coordinator "funded" (or just leave it — the build checks balances periodically) and the deploy script
-`contracts/script/deploy-aevum.sh` runs, verifies sources on the explorer and records addresses in `deployments/aevum.json`.
+Nothing else is needed from you. Then (or tell the coordinator "funded"):
+
+```bash
+scripts/deploy-aevum.sh                              # deploy, seed vendors/treasury/mandate/PQ root, verify on the explorer
+(cd app && npx tsx scripts/demo-run.ts --network=aevum)   # needs >= 1.65 tUSD8 in the treasury: records all demo tx hashes
+(cd app && npx tsx scripts/update-readme.ts) && scripts/publish-pages.sh
+```
+
+Everything (contracts, app, demo, video) is already built and verified end to end on the local sandbox (`scripts/local-up.sh`).

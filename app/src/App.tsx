@@ -22,7 +22,7 @@ import { Settings } from './screens/Settings';
 import { NotFound } from './screens/NotFound';
 
 const TITLES: [RegExp, string][] = [
-  [/^\/$/, 'Quire · the AP desk that can’t be talked into paying the wrong person'],
+  [/^\/$/, 'Quire · The model proposes. The registry disposes.'],
   [/^\/desk/, 'Desk'],
   [/^\/inbox\/./, 'Document'],
   [/^\/inbox/, 'Inbox'],

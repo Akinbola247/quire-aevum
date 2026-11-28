@@ -3,7 +3,7 @@
 Setup: app open on the landing page; owner wallet connected (on the local sandbox: "Use sandbox owner"); explorer tab ready.
 
 **0:00 · The problem (landing `/#/`)**
-"Accounts payable leaks money through changed bank details, duplicates and typos. Now we give invoices to AI, and the document can talk to the model. Quire is an AP desk whose AI clerk can read anything but cannot be talked into paying the wrong person." Scroll to the flagged specimen and the safety table.
+"Accounts payable leaks money through changed bank details, duplicates and typos. Now we give invoices to AI, and the document can talk to the model. Quire is an AP desk built on one rule: the model proposes, the registry disposes. Its AI clerk can read anything, but money only ever goes to a vendor's registered on-chain wallet." Scroll to the flagged specimen and the safety table.
 
 **0:30 · Inbox (`/#/inbox`)**
 Click *Load the sample folder*: eleven fictional documents in seven formats: text PDF, phone photo (OCR runs live), e-mail with PDF attachment, Excel, Word, CSV, scanned PDF. "All of this runs in the browser; nothing is uploaded. The on-device model is optional; the rules engine handles this folder."

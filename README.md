@@ -2,7 +2,7 @@
 
 # Quire
 
-**The accounts-payable desk that can't be talked into paying the wrong person.**
+**The model proposes. The registry disposes.** An AI accounts-payable desk where the money always goes to the wallet a vendor registered on-chain, never to the address a document asks for.
 A native AI assistant on QDay **Aevum** that reads messy invoices on your device, stages tUSD8 payment batches with a narrowly scoped agent key, pays each vendor only at the wallet registered for its **ERC-8004** identity, requires a human approval (plus a **post-quantum** co-signature for large batches), and reconciles every settlement against your ledger with Xero and QuickBooks exports.
 
 > The model proposes. The registry disposes.

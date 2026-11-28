@@ -2,7 +2,7 @@
 
 **Project name:** Quire
 
-**Tagline (one line):** The AI accounts-payable desk that can't be talked into paying the wrong person.
+**Tagline (one line):** The model proposes. The registry disposes. AI accounts payable on Aevum that pays only verified on-chain identities.
 
 **Track:** Native AI Assistants
 

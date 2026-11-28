@@ -26,7 +26,7 @@ export function Landing() {
         <div className="site-inner grid cols-2" style={{ alignItems: 'center', gap: 40 }}>
           <div className="stack" style={{ gap: 18 }}>
             <span className="eyebrow">Native AI assistant for accounts payable · QDay Aevum</span>
-            <h1>The AP desk that can’t be talked into paying the wrong person.</h1>
+            <h1>The model proposes. The registry disposes.</h1>
             <p className="lede">
               Quire reads your invoices on your own device, stages a tUSD8 payment batch with an AI agent that holds only a narrow on-chain mandate, and pays each vendor at the wallet registered for its ERC-8004 identity. Never the
               address an e-mail asks for.

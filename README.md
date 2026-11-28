@@ -10,7 +10,6 @@ A native AI assistant on QDay **Aevum** that reads messy invoices on your device
 | | |
 |---|---|
 | Live app | https://akinbola247.github.io/quire-aevum/ (multipage, hash routes: `/#/desk`, `/#/inbox`, `/#/vendors`, `/#/docs`, …) |
-| Demo video | [`demo/local/quire-walkthrough.webm`](demo/local/quire-walkthrough.webm) (Playwright recording of the full flow on the sandbox; screenshots alongside) · narration script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md) |
 | Run locally, no secrets | `docker compose up --build` → http://localhost:8080 |
 | Network | QDay Aevum testnet, chain `44005`, RPC `https://rpc-test.qday.info`, explorer `https://explorer-test.qday.info` |
 | Track | Native AI Assistants (Aevum Builder Challenge #1) |
@@ -224,7 +223,7 @@ npx tsx scripts/demo-run.ts --network=aevum   # scripted end-to-end run, records
 
 ### B2. Wallet walkthrough on Aevum (MetaMask)
 
-Open https://akinbola247.github.io/quire-aevum/, connect MetaMask (the app adds/switches to chain 44005). The owner account approves; the agent's session key can be the agent account selected in MetaMask (stages only), or a session key the owner grants in-app under Mandates (generated and kept in the browser's local storage, scoped by its mandate). The site never contains a private key. Step-by-step runbook and account roles: [DEMO_SCRIPT.md](DEMO_SCRIPT.md#recording-the-wallet-walkthrough-on-aevum-metamask).
+Open https://akinbola247.github.io/quire-aevum/, connect MetaMask (the app adds/switches to chain 44005). The owner account approves; the agent's session key can be the agent account selected in MetaMask (stages only), or a session key the owner grants in-app under Mandates (generated and kept in the browser's local storage, scoped by its mandate). The site never contains a private key.
 
 ### C. Tests
 
@@ -279,7 +278,7 @@ contracts/   Foundry: src/diamond, src/facets, src/libraries (LibQuire, LibWots,
 app/         Vite + React + viem: src/lib (ingest, extract, risk, pipeline, recon, pq, chain), src/screens, scripts/ (seed, demo, e2e)
 samples/     generated demo corpus (11 documents, 7 formats) + ERP ledger export
 deployments/ addresses and tx hashes per chain
-demo/        walkthrough video and screenshots
+demo/        screenshots and exported reports from the live run
 ```
 
 Built for the QDay Aevum Builder Challenge #1. Testnet only; no real funds.

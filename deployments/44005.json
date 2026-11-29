@@ -27,12 +27,6 @@
     "validationRegistry": "0x7D9b9b5AA69CE7072479e70d7e678304A9285F92"
   },
   "explorer": "https://explorer-test.qday.info",
-  "txs": {
-    "fund": [
-      "0x1769425863b86b6020a4e0b9ff3cbb8e23dfd6d669cade9c6bd30a677d9ef1cd"
-    ],
-    "entryPointDeposit": "0x7f42fb45042b24083270a98a28d83113cadc43e2a24f668cffe438c686268385"
-  },
   "vendors": {
     "halloran": {
       "agentId": "0",
@@ -347,37 +341,89 @@
     },
     "note": "Scripted end-to-end run (app/scripts/demo-run.ts) on Aevum. The invoices in samples/ are settled here; the live demo treasury above is kept fresh for the wallet walkthrough."
   },
+  "take1": {
+    "treasury": {
+      "address": "0x6e665e6A0505de34264bb05F746F86e44451D72B",
+      "owner": "0x6f5aB0EC5755b025978087D45F6c842B61eAD24A",
+      "guardian": "0x753BE74DB4aE41c809eed0c9313916F2Dfb168fB",
+      "organisation": "Larkspur Analytics Ltd",
+      "createdTx": "0xd42eb55deeb3c1fe8df491a706d263b2c2187abf343bd8464b62ed474c49721a",
+      "createdBlock": "4326740"
+    },
+    "agent": {
+      "agentId": "10",
+      "key": "0x82D7DF3F1B26da1ffaA37B746C14EC25d01c3Bb9",
+      "registerTx": "0x122c4d0ebdcfe1dd47a541c784e9bd4d57e0995e4aebda80a8b40cfa5d1f5230",
+      "bindTx": "0x74b4ec61f76ed07fab9b2a85283de987227c77a61ba17a305db903e9fb487e99"
+    },
+    "mandate": {
+      "id": "1",
+      "grantTx": "0xc6b0abed23efedd438af669aa70701a9a3041aa90b7b14d0eb3c84a7b1115626",
+      "perTxCapUsd": 5000,
+      "dailyCapUsd": 20000,
+      "expiry": "1801035225"
+    },
+    "pq": {
+      "root": "0x3ce2d3b716b1bd7f43cc9249ea083fb6f4722aa65e070cee72bb0edc3a50d0ed",
+      "pubSeed": "0xeee918dd2a4c3aa0021fc40caf67a06f8276b3c797df81dac5d5c990e7082ae3",
+      "depth": 6,
+      "setTx": "0x3e48149a8bd04a65e1630f776c334eff94a150ffaee1fc7dde18969efda23d76"
+    },
+    "history": {
+      "batchId": "1",
+      "stageTx": "0x08e20344cf0a556a63afcbcb02f31b43a432f3b5fb99a1365b5aba97286ee76a",
+      "executeTx": "0x13febf50493b6710009935d27362fda938bb212ed6489b787dd894e8e2748a19",
+      "invoices": [
+        "QTB-0902",
+        "QTB-0915",
+        "VCP-77011"
+      ]
+    },
+    "txs": {
+      "fund": [
+        "0x1769425863b86b6020a4e0b9ff3cbb8e23dfd6d669cade9c6bd30a677d9ef1cd"
+      ],
+      "entryPointDeposit": "0x7f42fb45042b24083270a98a28d83113cadc43e2a24f668cffe438c686268385"
+    },
+    "note": "First wallet-walkthrough take (2026-11-28). Its sample invoices are settled here; funds moved to the fresh demo treasury."
+  },
+  "txs": {
+    "fund": [
+      "0xeca80dd2e94dcdf7af31a0200a6c7722df9f5a5f8510a5e6eac864d4d264497f"
+    ],
+    "entryPointDeposit": "0xadf6bfa6da9bc131bf104da3acdf9bb236230aa4e0b3f62dd2563909dcc5fd18"
+  },
   "treasury": {
-    "address": "0x6e665e6A0505de34264bb05F746F86e44451D72B",
+    "address": "0x207041a9C025492C2A107343Cf24ED7cba3a0115",
     "owner": "0x6f5aB0EC5755b025978087D45F6c842B61eAD24A",
     "guardian": "0x753BE74DB4aE41c809eed0c9313916F2Dfb168fB",
     "organisation": "Larkspur Analytics Ltd",
-    "createdTx": "0xd42eb55deeb3c1fe8df491a706d263b2c2187abf343bd8464b62ed474c49721a",
-    "createdBlock": "4326740"
+    "createdTx": "0xa64fbd82aee7b33c304601e887c1cc996d59c4f640dac5080cfb03bf2faad09a",
+    "createdBlock": "4412993"
   },
   "agent": {
-    "agentId": "10",
+    "agentId": "11",
     "key": "0x82D7DF3F1B26da1ffaA37B746C14EC25d01c3Bb9",
-    "registerTx": "0x122c4d0ebdcfe1dd47a541c784e9bd4d57e0995e4aebda80a8b40cfa5d1f5230",
-    "bindTx": "0x74b4ec61f76ed07fab9b2a85283de987227c77a61ba17a305db903e9fb487e99"
+    "registerTx": "0x2a8153b5a36c5cd167c158fecea25ed3d57c3703666eeb5825e2f71efe4b87d5",
+    "bindTx": "0x20eabbd7025220563f510a0f227f2181945f0d7589ef401bcbe2dc32e323fe8e"
   },
   "mandate": {
     "id": "1",
-    "grantTx": "0xc6b0abed23efedd438af669aa70701a9a3041aa90b7b14d0eb3c84a7b1115626",
+    "grantTx": "0x90831950b2269337f6e0a6ce080e9b85389465f205c619b66d494d9b06e4b9a1",
     "perTxCapUsd": 5000,
     "dailyCapUsd": 20000,
-    "expiry": "1801035225"
+    "expiry": "1801122585"
   },
   "pq": {
-    "root": "0x3ce2d3b716b1bd7f43cc9249ea083fb6f4722aa65e070cee72bb0edc3a50d0ed",
-    "pubSeed": "0xeee918dd2a4c3aa0021fc40caf67a06f8276b3c797df81dac5d5c990e7082ae3",
+    "root": "0x0c088ccefa70bc0372ec7efdd57acf8a389e83d460755228da105606628d89cb",
+    "pubSeed": "0x3493c8ea0a6ad84df194ad3c4e2835f79a36565977740d39dfc392a58c37bcc0",
     "depth": 6,
-    "setTx": "0x3e48149a8bd04a65e1630f776c334eff94a150ffaee1fc7dde18969efda23d76"
+    "setTx": "0xb18146bb2a460aedbd68ca9de10f809c4a8436c83606963c33c30c9c5cc0260d"
   },
   "history": {
     "batchId": "1",
-    "stageTx": "0x08e20344cf0a556a63afcbcb02f31b43a432f3b5fb99a1365b5aba97286ee76a",
-    "executeTx": "0x13febf50493b6710009935d27362fda938bb212ed6489b787dd894e8e2748a19",
+    "stageTx": "0x3d3a12c9268e52cafdf67b9e89da7d7715d2ebc9c4b9e4aaa54cd67ac87396e8",
+    "executeTx": "0x8275b989eeca875e937eea47bb7d16021a143f894ff237f15eaf47f15e2909b6",
     "invoices": [
       "QTB-0902",
       "QTB-0915",
